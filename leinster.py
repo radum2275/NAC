@@ -1,14 +1,13 @@
 # Preprocessing script for Leinster galas
 
-import string
-import random
 import argparse
-from typing import List
-import numpy as np
+import random
+import string
+from difflib import SequenceMatcher
 
+import numpy as np
 from pypdf import PdfReader
 
-from difflib import SequenceMatcher
 
 def similarity(a, b):
     return SequenceMatcher(None, a, b).ratio()
@@ -38,10 +37,10 @@ def set_seed(seed: int):
     np.random.seed(seed)
     random.seed(seed)
 
-SESSIONS = {
-    "S1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
-    "S2": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41],
-}
+# SESSIONS = {
+#     "S1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+#     "S2": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41],
+# }
 
 
 # SESSIONS = {
@@ -50,17 +49,12 @@ SESSIONS = {
 #     "S3": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41],
 # }
 
-# SESSIONS = {
-#     "S1": [1, 2, 3, 4, 5, 6],
-#     "S2": [7],
-#     "S3": [8, 9, 10, 11, 12],
-#     "S4": [13, 14, 15, 16, 17, 18, 19, 20],
-#     "S5": [21, 22],
-#     "S6": [23, 24, 25, 26, 27, 28],
-#     "S7": [29, 30, 31, 32, 33, 34, 35],
-#     "S8": [36],
-#     "S9": [37, 38, 39, 40, 41, 42],
-# }
+SESSIONS = {
+    "S1": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "S2": [10, 11, 12, 13, 14, 15, 16, 17],
+    "S3": [18, 19, 20, 21, 22, 23, 24, 25],
+    "S4": [26, 27, 28, 29, 30, 31, 32, 33],
+}
 
 
 def ends_with_letter(s):
@@ -68,7 +62,7 @@ def ends_with_letter(s):
         return False
     return s[-1].isalpha()
 
-def swimmers_per_session(session_events: List[int], entries: List[str]):
+def swimmers_per_session(session_events: list[int], entries: list[str]):
     """
     Parse the entry report and find the swimmers available in a given session.
     A session is identified by `start` and `end` events.

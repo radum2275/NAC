@@ -16,9 +16,9 @@ classifiers=[
 dependencies = [
     # TODO: loosen dependencies
     "tqdm>=4.65.0",
-    "numpy",
+    "numpy>=2.5.4",
     "pandas",
-    "pypdf"
+    "pypdf>=6.20.1"
 ]
 
 [tool.setuptools.packages.find]
